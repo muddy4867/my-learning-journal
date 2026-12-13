@@ -281,3 +281,49 @@ symbol .line{fill:none;stroke:var(--ico-line);stroke-width:1.6;stroke-linecap:ro
 .all-right{font-size:15px;font-weight:700;color:var(--green)}
 .retry-solve:empty{display:none}
 @media(max-width:700px){.pick{font-size:19px}.result-head b{font-size:24px}}
+
+/* ---- 답안지(OMR) ---- */
+.omr-new{display:flex;gap:8px;max-width:360px}
+.omr-new input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px}
+.omr-tools{display:flex;gap:12px}
+.omr-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(10,auto);gap:4px 20px;margin:12px 0 4px}
+.omr-row{display:flex;align-items:center;gap:4px;padding:3px 6px;border-radius:9px}
+.omr-row.on{background:#f4f6fb}
+.omr-row b{width:24px;text-align:right;margin-right:4px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.omr-row.on b{color:var(--ink)}
+.omr-b{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:13px;font-weight:700;padding:0;flex:none}
+.omr-b.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.omr-checks{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:12px 0}
+.omr-chk{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.omr-chk b{font-size:12px;color:var(--muted)}
+.omr-chk span{font-size:16px}
+.omr-chk.x{background:var(--rose-soft);border-color:#ecc9c2;color:var(--rose)}
+.omr-chk.x b{color:var(--rose)}
+.omr-save{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+.omr-save label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.omr-save input{width:150px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px}
+.unit-ed{cursor:pointer;border:0;font:inherit}
+.unit-sel{font:inherit;font-size:12px;padding:3px 6px;border-radius:8px;border:1px solid var(--line)}
+.omr-my{color:var(--muted);font-size:12px}
+@media (max-width:1060px){.omr-grid{grid-template-rows:repeat(25,auto)}}
+@media (max-width:640px){
+ .omr-grid{gap:2px 8px}
+ .omr-row{padding:3px 2px;gap:3px}
+ .omr-row b{width:20px;margin-right:2px;font-size:12px}
+ .omr-b{width:27px;height:27px;font-size:12px}
+ .omr-checks{grid-template-columns:repeat(5,1fr)}
+ .omr-save{flex-direction:column;align-items:stretch}
+ .omr-save input{flex:1;width:auto}
+}
+/* 답안지 자리 맞춤: 컴퓨터는 5단(10문항씩) 안에 들어가게, 휴대폰은 1단에 큰 버튼 */
+.omr-grid{grid-auto-columns:minmax(0,1fr);gap:4px 12px}
+.omr-row{gap:2px;padding:3px 4px}
+.omr-row b{width:20px;margin-right:2px}
+.omr-b{width:26px;height:26px;font-size:12px}
+@media (max-width:1060px){.omr-grid{grid-template-rows:repeat(25,auto);gap:4px 16px}.omr-b{width:30px;height:30px;font-size:13px}.omr-row{gap:4px}}
+@media (max-width:640px){
+ .omr-grid{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1fr;gap:4px}
+ .omr-row{justify-content:space-between;padding:4px 6px;gap:6px}
+ .omr-row b{width:26px;font-size:14px}
+ .omr-b{width:40px;height:40px;font-size:15px}
+}
