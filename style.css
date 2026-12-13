@@ -179,3 +179,65 @@ symbol .line{fill:none;stroke:var(--ico-line);stroke-width:1.6;stroke-linecap:ro
   .cover-tools{text-align:left}
   .read-dates .read-chip{margin-left:0}
 }
+
+/* ---------- 삭제 확인 (제자리) ---------- */
+.del-ask{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--rose);font-weight:700;margin-left:auto;white-space:nowrap}
+.btn-mini{font-size:12px!important;padding:5px 10px!important}
+.head-tools{display:flex;align-items:center;gap:8px;flex:none}
+.head-tools .del-ask{margin-left:0}
+
+/* ---------- 기출 풀이 ---------- */
+.drill-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 14px}
+.drill-summary div{background:#fff;border:1px solid #ecebe6;border-radius:12px;padding:14px 16px}
+.drill-summary small{display:block;font-size:12px;color:var(--muted)}
+.drill-summary b{display:block;font-size:24px;margin-top:4px;letter-spacing:-.5px}
+.drill-panel,.drill-panel+.panel{margin-bottom:16px}
+.panel h2{letter-spacing:-.3px}
+.panel h2 .count{font-size:13px;color:var(--rose);margin-left:4px}
+.drill-panel h2{font-size:17px;margin:0 0 12px}
+.drill-start{display:grid;grid-template-columns:170px 110px 1fr auto;gap:8px;align-items:end}
+.drill-start label{display:grid;gap:5px;font-size:12px;font-weight:700;color:#555e69}
+.drill-start .field{font-size:14px;padding:10px 11px}
+.drill-start .btn{font-size:13px;padding:11px 16px}
+.drill-mark-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:12px}
+.drill-mark-head b{font-size:15px}.drill-mark-head .small-muted{font-size:12px}
+.no-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.no-chip{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:15px;font-weight:700;color:var(--ink)}
+.no-chip i{font-style:normal;font-size:12px;color:var(--green)}
+.no-chip.is-wrong{background:var(--rose-soft);border-color:#ecc9c2;color:var(--rose)}
+.no-chip.is-wrong i{color:var(--rose)}
+.drill-mark-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.drill-mark-foot>div{display:flex;gap:8px}.drill-mark-foot .btn{font-size:13px;padding:9px 14px}
+.retry-row{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;padding:14px 0;border-top:1px solid #f0efeb}
+.retry-main{flex:1;min-width:0;display:grid;gap:8px}
+.retry-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.retry-title b{font-size:15px}.retry-title small{font-size:12px;color:var(--muted)}
+.retry-title .tag{font-size:11px}
+.reason-chips{display:flex;flex-wrap:wrap;gap:5px}
+.reason-chip{font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid var(--line);background:#fff;color:#626a75}
+.reason-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.drill-memo{width:100%;font-size:13px!important;white-space:pre-wrap}
+.retry-actions{display:grid;gap:6px;flex:none}
+.retry-actions .btn{font-size:12px;padding:8px 12px}
+.solved{margin-top:12px;font-size:13px}
+.solved summary{cursor:pointer;color:var(--muted);font-weight:700;padding:6px 0}
+.solved-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #f4f3ef}
+.solved-row small{color:var(--muted)}.solved-row .tag{font-size:11px}
+.unit-bar,.reason-bar{grid-template-columns:118px 1fr 92px}
+.unit-bar>span,.reason-bar>span{font-size:13px;font-weight:600}
+.bar.low i{background:var(--rose)}
+.unit-none{font-size:12px!important;margin:12px 0 0}
+.reason-top{font-size:14px!important;margin:0 0 12px}
+.score-add{display:grid;grid-template-columns:1.5fr 150px 80px 80px auto;gap:6px;margin-bottom:12px}
+.score-add .field{font-size:13px;padding:9px 10px}.score-add .btn{font-size:13px}
+.score-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #f0efeb;font-size:14px}
+.score-row small{color:var(--muted);font-size:12px}
+.score-num{margin-left:auto;font-weight:800;font-size:16px}.score-num small{font-weight:500}
+.score-row .tag{font-size:11px}.score-row .text-link.quiet{margin-left:0}
+@media(max-width:700px){
+  .drill-start{grid-template-columns:1fr 1fr}.drill-start .wide,.drill-start .btn{grid-column:1/-1}
+  .retry-row{flex-direction:column}.retry-actions{grid-template-columns:1fr 1fr;width:100%}
+  .score-add{grid-template-columns:1fr 1fr}.score-add .field[name=title],.score-add .btn{grid-column:1/-1}
+  .unit-bar,.reason-bar{grid-template-columns:92px 1fr 70px}
+  .drill-summary b{font-size:20px}
+}
