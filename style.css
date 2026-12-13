@@ -327,3 +327,104 @@ symbol .line{fill:none;stroke:var(--ico-line);stroke-width:1.6;stroke-linecap:ro
  .omr-row b{width:26px;font-size:14px}
  .omr-b{width:40px;height:40px;font-size:15px}
 }
+
+/* =====================================================================
+   간편기록 스타일 (베이지 + 노란 형광펜) — 가운데 한 줄, 위쪽 글자 메뉴
+   ===================================================================== */
+:root{--paper:#f5eee0;--card:#fffaf1;--white:#fffaf1;--ink:#1c1b19;--muted:#6b6457;--line:#e2d8c4;--line2:#cfc3ab;--hl:#f5df8a;--hl-soft:#f8edc4;--navy:#1c1b19;--blue:#8a6a2a;--blue-soft:#f8edc4;--shadow:0 10px 24px -18px #6b4a1f;--ease:cubic-bezier(.2,.8,.2,1)}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:15px;-webkit-text-size-adjust:100%;letter-spacing:-.1px}
+body .app-shell{min-height:100dvh}
+body .main-area{margin:0 auto;max-width:680px;padding:max(16px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));min-height:100dvh}
+/* 위쪽: 글자 메뉴 + 오른쪽 작은 버튼 */
+body .topbar{height:auto;border:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 0;color:var(--muted)}
+.tabs.nav-list{display:flex;flex-wrap:nowrap;gap:14px;height:auto;overflow:visible;justify-content:flex-start}
+.tabs .nav-item{flex:none;display:inline-block;min-width:0;padding:0 2px 2px;border-radius:0;background:none;color:var(--muted);font-size:18px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;transition:color .2s}
+.tabs .nav-item:hover{background:none;color:var(--ink)}
+.tabs .nav-item.active{background:linear-gradient(transparent 62%,var(--hl) 62%);color:var(--ink)}
+.tabs .nav-item[data-page]{display:inline-block}
+body .topbar-right{display:flex;align-items:center;gap:8px}
+body .icon-btn{width:34px;height:34px;border-radius:10px;background:transparent;color:var(--ink);display:grid;place-items:center;padding:0;font-size:0}
+body .icon-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body .icon-btn:hover{background:var(--hl-soft)}
+body .mobile-account{display:inline-flex;align-items:center;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+body .mobile-brand{display:none}
+.account-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top-sub{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 0;font-size:12px;font-weight:700;color:var(--muted)}
+.sync-line{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.sync-line b{font-size:12px}
+.sync-line small{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .view{max-width:none;padding:18px 0 32px;min-height:calc(100dvh - 150px)}
+body .footer{font-size:11px;color:var(--muted)}
+body .footer span{color:#b99a3a}
+/* 글씨: 영어 소제목 빼고, 제목은 단정하게 */
+.eyebrow{display:none}
+body .page-title{font-size:21px;font-weight:800;letter-spacing:-.6px;margin:0 0 4px}
+body .page-subtitle{font-size:13px;color:var(--muted);line-height:1.6}
+body .panel h2,body .panel-head h2,body .panel-head h3{font-size:16px;font-weight:800;letter-spacing:-.3px}
+/* 카드: 테두리 없이 둥글고 은은하게 */
+body .panel,body .stat-card,body .content-card{background:var(--card);border:0;border-radius:20px;box-shadow:var(--shadow)}
+body .panel{padding:18px 18px 16px}
+body .stat-card{padding:14px 15px}
+body .stat-label{font-size:12px;color:var(--muted)}
+body .stat-number{font-size:24px;font-variant-numeric:tabular-nums}
+body .stat-caption{font-size:11px;color:var(--muted)}
+body .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+/* 진한 남색 상자 → 밝은 카드 */
+body .hero{background:var(--card);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);min-height:0;padding:20px}
+body .hero:after{opacity:.05;color:#8a6a2a;font-size:170px;top:-24px}
+body .hero h1{font-size:19px;color:var(--ink)}
+body .hero p{color:var(--muted);font-size:13px}
+body .hero .btn,body .hero button{background:var(--ink);color:var(--card);border-color:var(--ink)}
+body .hero [class*=count],body .hero [class*=dday],body .hero aside{background:var(--hl-soft);border-color:transparent;color:var(--ink)}
+/* 버튼: 알약 모양, 검은 버튼 하나 */
+body .btn{border-radius:999px;font-size:13px;padding:9px 16px;font-weight:700}
+body .btn-primary{background:var(--ink);color:var(--card);border-color:var(--ink)}
+body .btn-primary:hover{background:#38352f}
+body .btn-ghost{background:var(--card);border-color:var(--line2);color:var(--ink)}
+body .btn-ghost:hover{background:var(--hl-soft)}
+body .btn-small,body .btn-mini{font-size:12px;padding:6px 11px}
+button{transition:transform .15s var(--ease),background-color .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled){transform:scale(.97)}
+:focus-visible{outline:2px solid #b99a3a;outline-offset:2px}
+/* 입력칸: 알약 모양 */
+body .field,body select,body textarea{background:var(--card);border:1px solid var(--line2);border-radius:14px;color:var(--ink);font-size:15px;padding:11px 14px}
+body input.field{border-radius:999px}
+body .field:focus,body select:focus,body textarea:focus{border-color:var(--ink);box-shadow:none}
+body .field-label{font-size:12px;color:var(--muted)}
+/* 꼬리표·칩은 따뜻한 색으로 */
+body .round-chip,body .reason-chip{background:var(--card);border-color:var(--line2)}
+body .round-chip:hover,body .reason-chip:hover{background:var(--hl-soft)}
+body .reason-chip.on{background:var(--hl);border-color:var(--hl);color:var(--ink)}
+body .plan-row.is-today{background:var(--hl-soft)}
+body .check input:checked+.box{background:var(--ink);border-color:var(--ink)}
+body .test-bar i{background:var(--ink)}
+body .omr-row.on{background:var(--hl-soft)}
+body .pick.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
+/* 좁은 한 줄에 맞추기 */
+body .omr-grid{grid-template-rows:repeat(25,auto)}
+@media (max-width:640px){
+ body .main-area{padding-left:16px;padding-right:16px}
+ .tabs.nav-list{gap:min(12px,2.6vw)}
+ .tabs .nav-item{font-size:min(17px,4.1vw);padding:0 1px 2px}
+ body .topbar-right{gap:4px}
+ body .mobile-account{padding:5px 9px;font-size:11px}
+ body .icon-btn{width:30px;height:30px}
+ body .omr-grid{grid-template-rows:none}
+ /* 휴대폰: 1줄 = 메뉴, 2줄 = 날짜·동기화 + 로그인·＋ */
+ body .topbar{position:relative;padding-top:4px}
+ .tabs.nav-list{width:100%;justify-content:space-between;gap:0}
+ .tabs .nav-item{font-size:min(18px,4.6vw)}
+ body .topbar-right{position:absolute;right:0;top:calc(100% + 8px)}
+ .top-sub{flex-direction:column;align-items:flex-start;gap:3px;min-height:34px;margin-top:10px;padding-right:130px;font-size:11px}
+ .sync-line small{display:none}
+}
+/* 달력: 따뜻한 선, 오늘은 노란색 */
+body .calendar{border-color:var(--line);background:var(--card);border-radius:12px;overflow:hidden}
+body .cal-cell,body .calendar button.cal-cell{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);border-radius:0;box-shadow:none}
+body .calendar button.today,body .cal-cell.today{background:var(--hl-soft)}
+body .cal-cell.today .cal-day{color:var(--ink)}
+body .calendar button.selected{outline:2px solid var(--ink);outline-offset:-2px}
+body .month-controls button{width:auto;min-width:30px;padding:0 9px;border-color:var(--line2);background:var(--card);color:var(--ink);border-radius:999px;white-space:nowrap}
+body .text-link,body .study-link{color:#8a6a2a}
+body :not(.grid)>.panel+.panel{margin-top:14px}
