@@ -331,7 +331,7 @@ symbol .line{fill:none;stroke:var(--ico-line);stroke-width:1.6;stroke-linecap:ro
 /* =====================================================================
    간편기록 스타일 (베이지 + 노란 형광펜) — 가운데 한 줄, 위쪽 글자 메뉴
    ===================================================================== */
-:root{--paper:#f5eee0;--card:#fffaf1;--white:#fffaf1;--ink:#1c1b19;--muted:#6b6457;--line:#e2d8c4;--line2:#cfc3ab;--hl:#f5df8a;--hl-soft:#f8edc4;--navy:#1c1b19;--blue:#8a6a2a;--blue-soft:#f8edc4;--shadow:0 10px 24px -18px #6b4a1f;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--paper:#f7f7f5;--card:#ffffff;--white:#ffffff;--ink:#1f2328;--muted:#6b7079;--line:#ececea;--line2:#dcdcd8;--hl:#ffe066;--hl-soft:#fff6cc;--navy:#1f2328;--blue:#3a3f47;--blue-soft:#fff6cc;--shadow:0 1px 2px rgba(20,24,30,.04),0 8px 22px -14px rgba(20,24,30,.18);--ease:cubic-bezier(.2,.8,.2,1)}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:15px;-webkit-text-size-adjust:100%;letter-spacing:-.1px}
 body .app-shell{min-height:100dvh}
@@ -356,7 +356,7 @@ body .mobile-brand{display:none}
 .sync-line small{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body .view{max-width:none;padding:18px 0 32px;min-height:calc(100dvh - 150px)}
 body .footer{font-size:11px;color:var(--muted)}
-body .footer span{color:#b99a3a}
+body .footer span{color:#e0b400}
 /* 글씨: 영어 소제목 빼고, 제목은 단정하게 */
 .eyebrow{display:none}
 body .page-title{font-size:21px;font-weight:800;letter-spacing:-.6px;margin:0 0 4px}
@@ -372,7 +372,7 @@ body .stat-caption{font-size:11px;color:var(--muted)}
 body .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
 /* 진한 남색 상자 → 밝은 카드 */
 body .hero{background:var(--card);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);min-height:0;padding:20px}
-body .hero:after{opacity:.05;color:#8a6a2a;font-size:170px;top:-24px}
+body .hero:after{opacity:.05;color:#3a3f47;font-size:170px;top:-24px}
 body .hero h1{font-size:19px;color:var(--ink)}
 body .hero p{color:var(--muted);font-size:13px}
 body .hero .btn,body .hero button{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -380,13 +380,13 @@ body .hero [class*=count],body .hero [class*=dday],body .hero aside{background:v
 /* 버튼: 알약 모양, 검은 버튼 하나 */
 body .btn{border-radius:999px;font-size:13px;padding:9px 16px;font-weight:700}
 body .btn-primary{background:var(--ink);color:var(--card);border-color:var(--ink)}
-body .btn-primary:hover{background:#38352f}
+body .btn-primary:hover{background:#3a3f47}
 body .btn-ghost{background:var(--card);border-color:var(--line2);color:var(--ink)}
 body .btn-ghost:hover{background:var(--hl-soft)}
 body .btn-small,body .btn-mini{font-size:12px;padding:6px 11px}
 button{transition:transform .15s var(--ease),background-color .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 button:active:not(:disabled){transform:scale(.97)}
-:focus-visible{outline:2px solid #b99a3a;outline-offset:2px}
+:focus-visible{outline:2px solid #e0b400;outline-offset:2px}
 /* 입력칸: 알약 모양 */
 body .field,body select,body textarea{background:var(--card);border:1px solid var(--line2);border-radius:14px;color:var(--ink);font-size:15px;padding:11px 14px}
 body input.field{border-radius:999px}
@@ -426,5 +426,56 @@ body .calendar button.today,body .cal-cell.today{background:var(--hl-soft)}
 body .cal-cell.today .cal-day{color:var(--ink)}
 body .calendar button.selected{outline:2px solid var(--ink);outline-offset:-2px}
 body .month-controls button{width:auto;min-width:30px;padding:0 9px;border-color:var(--line2);background:var(--card);color:var(--ink);border-radius:999px;white-space:nowrap}
-body .text-link,body .study-link{color:#8a6a2a}
+body .text-link,body .study-link{color:#3a3f47}
 body :not(.grid)>.panel+.panel{margin-top:14px}
+
+/* ===== 밝은 톤(A) 다듬기 ===== */
+body .footer span{color:#e0b400}
+body .book-card,body .note-card{background:var(--card);border-color:var(--line)}
+body .tag{background:#e9f6ef;color:#2f8a5b}
+/* ===== 달력: 선 없이, 날짜 동그라미 + 색 점 ===== */
+body .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 0;border:0;border-radius:0;background:transparent;overflow:visible}
+body .cal-week{display:block;text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0 8px}
+body .cal-week:nth-child(1){color:#e5484d}
+body .cal-week:nth-child(7){color:#3b82f6}
+body .calendar button.cal-cell,body .cal-cell{min-height:58px;padding:4px 0 6px;border:0;background:transparent;border-radius:14px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:3px;overflow:hidden;outline:0;box-shadow:none;text-align:center}
+body .calendar button.cal-cell:hover{background:#f4f4f2}
+body .cal-day{flex:0 0 100%;display:flex;justify-content:center;font-size:14px;font-weight:600;color:var(--ink)}
+body .cal-day{width:auto}
+body .cal-cell .cal-day{line-height:32px;height:32px}
+body .cal-cell .cal-day{background:none}
+body .calendar > :nth-child(7n+8) .cal-day{color:#e5484d}
+body .calendar > :nth-child(7n+14) .cal-day{color:#3b82f6}
+body .cal-cell.dim{opacity:.35}
+/* 오늘 = 노란 동그라미, 누른 날 = 검은 동그라미 */
+body .cal-cell .cal-day{position:relative;z-index:0}
+body .cal-cell .cal-day::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:32px;height:32px;margin-left:-16px;border-radius:50%}
+body .calendar .cal-cell.today{background:transparent}
+body .cal-cell.today .cal-day{font-weight:800;color:var(--ink)!important}
+body .cal-cell.today .cal-day::before{background:var(--hl)}
+body .calendar button.selected{outline:0;background:transparent}
+body .cal-cell.selected .cal-day{color:#fff!important;font-weight:800}
+body .cal-cell.selected .cal-day::before{background:var(--ink)}
+/* 일정은 글자 대신 작은 점 */
+body .cal-cell .day-markers{display:contents}
+body .cal-cell .tag,body .cal-cell .cal-event{flex:none;width:7px;height:7px;min-width:0;padding:0;margin:0;border-radius:50%;font-size:0;line-height:0;color:transparent;overflow:hidden;background:#3b82f6}
+body .cal-cell .cal-event.plan{background:#3b82f6}
+body .cal-cell .cal-event.plan.done,body .cal-cell .tag{background:#9bd3b4}
+body .cal-cell .tag.rose{background:#f28b8b}
+body .cal-cell .tag.gold{background:#f5a524}
+body .cal-cell .cal-event.reading{background:#e0b400}
+body .cal-cell .cal-event.exam{background:#e5484d}
+body .cal-cell small{display:none}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 0;font-size:12px;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:5px}
+.cal-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+body .month-head strong{font-size:18px}
+body .month-controls button{height:32px;min-width:32px;border:0;background:#f2f2ef;font-weight:700}
+body .month-controls button:hover{background:var(--hl-soft)}
+@media (max-width:640px){
+ body .calendar button.cal-cell,body .cal-cell{min-height:48px;padding:3px 0 4px;gap:2px}
+ body .cal-cell .tag,body .cal-cell .cal-event{width:6px;height:6px}
+ body .cal-cell .cal-day{line-height:30px;height:30px;font-size:13px}
+ body .cal-cell .cal-day::before{width:30px;height:30px;margin-left:-15px}
+}
+body .sync-dot{background:#e0b400}body .sync-dot.online{background:#2f8a5b}

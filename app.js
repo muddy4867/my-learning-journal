@@ -205,6 +205,8 @@ document.addEventListener('change',e=>{const s=e.target.closest('[data-unit-sel]
 document.addEventListener('focusout',e=>{const s=e.target.closest?.('[data-unit-sel]');if(s&&unitEdit){setTimeout(()=>{if(unitEdit&&document.activeElement!==s){unitEdit='';render()}},150)}});
 document.addEventListener('input',e=>{if(e.target.id==='omrScore'&&curOmr()){data.omr.score=e.target.value;persist()}});
 document.addEventListener('keydown',e=>{if(e.target.id==='omrRound'&&e.key==='Enter'){e.preventDefault();$('[data-omr-new]')?.click()}});
+// 달력: 색 점 설명 붙이기
+{const _cal=calendarView;calendarView=function(){return _cal().replace('<p>날짜를 누르면 그날 공부 계획이 아래에 보여요. ✓ 표시는 완료한 계획이에요.</p>','<p>날짜를 누르면 그날 할 일이 아래에 보여요.</p>').replace('</div></section><section class="panel sheet-list">','</div><div class="cal-legend"><span><i style="background:#3b82f6"></i>공부 계획</span><span><i style="background:#9bd3b4"></i>끝낸 공부</span><span><i style="background:#f5a524"></i>복습</span><span><i style="background:#f28b8b"></i>못 한 공부</span><span><i style="background:#e0b400"></i>독서·일정</span><span><i style="background:#e5484d"></i>시험일</span></div></section><section class="panel sheet-list">')}}
 // Show account access on small screens too.
 const mobileAccount=document.createElement('button');mobileAccount.className='btn btn-ghost mobile-account';mobileAccount.textContent='Google 로그인';mobileAccount.onclick=()=>$('#googleBtn').click();document.querySelector('.topbar-right').prepend(mobileAccount);new MutationObserver(()=>{mobileAccount.textContent=user?'계정 · 로그아웃':'Google 로그인'}).observe($('#googleBtn'),{childList:true,subtree:true});
 render();initGoogle();if(sheetOn())pullSheet(true);
